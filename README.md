@@ -266,7 +266,8 @@ Replenish Autopilot is designed around emerging open agentic commerce standards:
 ## Getting Started & Local Development
 
 ### Prerequisites
-- Node.js 20+
+- Node.js 22+ (required for `--experimental-strip-types` scripts and CI)
+- Next.js 16 + React 19 (installed via `npm ci`)
 - Supabase CLI
 - Shopify Partner / Dev Store credentials
 
@@ -300,7 +301,7 @@ TAVILY_API_KEY=[REDACTED]
 
 # Shopify Dev Store
 SHOPIFY_STORE_DOMAIN=2026-9088.myshopify.com
-SHOPIFY_ADMIN_ACCESS_TOKEN=[REDACTED]
+SHOPIFY_ADMIN_TOKEN=[REDACTED]
 ```
 
 ### Database Migration
@@ -328,19 +329,25 @@ npm run reset:demo
 
 # Run automated policy engine verification suite (7/7 tests)
 npm run check:policy
+
+# Production build and TypeScript typecheck
+npm run build
+npm run typecheck
 ```
+
+GitHub Actions (`.github/workflows/ci.yml`) runs policy guardrail checks, production build, TypeScript typecheck, and production dependency audits on every push and pull request. Weekly dependency updates for npm and GitHub Actions are automated via `.github/dependabot.yml`.
 
 ### Verification Suite Results
 
 | Test Case | Expected Behavior | Result |
 |---|---|---|
-| Valid Token + Within Cap | Order permitted and placed | ✅ PASS |
-| Exceeded Spend Cap (£45 on £40 cap) | Immediate rejection (`deny`) | ✅ PASS |
+| Valid Token + Within Cap | Order permitted (`allow`) | ✅ PASS |
+| Exceeded Spend Cap (£55 on £40 cap) | Escalated for approval (`escalate`) | ✅ PASS |
 | Invalid Category (`electronics`) | Immediate rejection (`deny`) | ✅ PASS |
 | Expired Token TTL | Immediate rejection (`deny`) | ✅ PASS |
 | Revoked Spend Token | Immediate rejection (`deny`) | ✅ PASS |
 | Unapproved Retailer | Immediate rejection (`deny`) | ✅ PASS |
-| Missing / Tampered JWT | HTTP 401 Unauthorized | ✅ PASS |
+| Missing Spend Token | Immediate rejection (`deny`) | ✅ PASS |
 
 ---
 
