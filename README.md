@@ -275,8 +275,8 @@ Replenish Autopilot is designed around emerging open agentic commerce standards:
 
 ```bash
 # Clone the repository
-git clone https://github.com/EXL-1/replenish-autopilot.git
-cd replenish-autopilot
+git clone https://github.com/EXL-1/Replenish-Autopilot.git
+cd Replenish-Autopilot
 
 # Install dependencies
 npm install
@@ -371,7 +371,6 @@ GitHub Actions (`.github/workflows/ci.yml`) runs policy guardrail checks, produc
 Comprehensive project documentation is maintained under `/docs`:
 - [`docs/RUNSHEET.md`](./docs/RUNSHEET.md) — 120-second live demonstration beat sheet.
 - [`CONTRACT.md`](./CONTRACT.md) — Frozen API and data interface specification (10:30 BST milestone).
-- [`docs/Replenish_Autopilot_Consolidated_Summary.docx`](./docs/Replenish_Autopilot_Consolidated_Summary.docx) — Master executive Word document synthesizing all hackathon plans, architecture audits, and handover logs.
 
 ---
 
